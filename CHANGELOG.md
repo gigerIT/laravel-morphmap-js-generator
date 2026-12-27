@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/gigerIT/laravel-morphmap-js-generator/compare/v1.2.2...v1.3.0) (2026-12-27)
+
+
+### Features
+
+* make generated output stable and add --check ([be75c9a](https://github.com/gigerIT/laravel-morphmap-js-generator/commit/be75c9ad54cc9163baa95b47e70b2c5609df283d))
+
+
+### Bug Fixes
+
+* require only the illuminate packages the command uses ([f702a76](https://github.com/gigerIT/laravel-morphmap-js-generator/commit/f702a76848dc3e1a5e7d759e41c781c7403c06d6))
+
 ## [1.2.2](https://github.com/gigerIT/laravel-morphmap-js-generator/compare/v1.2.1...v1.2.2) (2026-10-04)
 
 
