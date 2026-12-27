@@ -27,6 +27,9 @@ jobs:
             laravel: '^13.0'
           - php: '8.5'
             laravel: '^13.0'
+          # Only the illuminate packages, to catch use of laravel/framework code.
+          - php: '8.5'
+            laravel: ''
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,6 +44,8 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: composer update --with 'laravel/framework:${{ matrix.laravel }}' --prefer-dist --no-interaction --no-progress
+      - if: matrix.laravel
+        run: composer require --dev --no-update 'laravel/framework:${{ matrix.laravel }}'
+      - run: composer update --prefer-dist --no-interaction --no-progress
       - run: npm ci
       - run: npm test

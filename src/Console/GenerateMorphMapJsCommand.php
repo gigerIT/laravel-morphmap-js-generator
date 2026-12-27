@@ -10,7 +10,8 @@ class GenerateMorphMapJsCommand extends Command
 {
     protected $signature = 'morphmap:generate-js
                           {--path= : The path where the JavaScript file should be generated}
-                          {--ts : Generate TypeScript file instead of JavaScript}';
+                          {--ts : Generate TypeScript file instead of JavaScript}
+                          {--check : Fail if the generated file is missing or outdated, without writing it}';
 
     protected $description = 'Generate frontend JavaScript/TypeScript constants from Laravel morph map configuration';
 
@@ -30,7 +31,18 @@ class GenerateMorphMapJsCommand extends Command
         $template = $this->generateTemplate($morphMap, $isTypeScript);
 
         $fileName = $isTypeScript ? 'morphMap.ts' : 'morphMap.js';
-        $fullPath = base_path($path . '/' . $fileName);
+        $fullPath = $this->laravel->basePath($path . '/' . $fileName);
+
+        if ($this->option('check')) {
+            if (!is_file($fullPath) || file_get_contents($fullPath) !== $template) {
+                $this->error("Frontend morph map constants are missing or outdated at: {$fullPath}");
+                $this->line('Run this command without --check to regenerate them.');
+                return 1;
+            }
+
+            $this->info("Frontend morph map constants are up to date at: {$fullPath}");
+            return 0;
+        }
 
         if (!is_dir(dirname($fullPath))) {
             mkdir(dirname($fullPath), 0755, true);
@@ -47,6 +59,9 @@ class GenerateMorphMapJsCommand extends Command
 
     protected function generateTemplate(array $morphMap, bool $isTypeScript): string
     {
+        // Sort by key so the output does not depend on registration order.
+        ksort($morphMap, SORT_STRING);
+
         $constants = [];
         $models = [];
 
@@ -73,7 +88,7 @@ export type MorphMapValue = typeof MORPH_MAP[keyof typeof MORPH_MAP];" : '';
 
         return <<<EOT
 // This file is auto-generated. Do not edit it manually.
-// Generated from Laravel's morphMap configuration on: {$this->getCurrentTimestamp()}
+// Generated from Laravel's morphMap configuration.
 
 /**
  * Enum for Laravel morph map types
@@ -113,10 +128,5 @@ EOT;
     protected function formatArray(array $items): string
     {
         return implode(",\n", $items);
-    }
-
-    protected function getCurrentTimestamp(): string
-    {
-        return now()->format('Y-m-d H:i:s');
     }
 }

@@ -66,7 +66,7 @@ Development section of `README.md` and the scripts in `package.json`.
 - The package service provider is
   `gigerIT\LaravelMorphMapJsGenerator\MorphMapJsGeneratorServiceProvider`.
 - The public Artisan command signature is `morphmap:generate-js`.
-- Command options are `--path=` and `--ts`; keep their names stable unless the
+- Command options are `--path=`, `--ts` and `--check`; keep their names stable unless the
   README and release notes are updated at the same time.
 - Generated frontend files are named `morphMap.js` or `morphMap.ts`.
 - Generated constants use uppercase snake case, derived from the morph key or
@@ -92,7 +92,8 @@ Laravel discovers the service provider from `composer.json`. During console
 execution, the provider registers `GenerateMorphMapJsCommand`. The command
 reads the active morph map with `Relation::morphMap()`, fails with exit code
 `1` when the map is empty, then writes a generated frontend constants file to
-`resources/js` or the `--path` option.
+`resources/js` or the `--path` option. With `--check` it compares instead of
+writing. Output must stay byte-identical for equal morph maps.
 
 The template contains `MORPH_MAP`, `MORPH_MAP_MODELS`, `getMorphMapModel`, and
 `MorphMapValue`. Numeric morph keys keep numeric output values while their
@@ -102,13 +103,17 @@ constant names come from the model basename.
 
 `npm test` runs `tests/run.mjs`: the service provider registers the real Artisan
 command, then emitted TypeScript is compiled strictly and executed. Keep tests
-on this public path rather than inspecting PHP template source. See
+on this public path rather than inspecting PHP template source. They run with
+only the `illuminate/*` packages, or with `laravel/framework` when CI adds it. See
 `.github/workflows/tests.yml` for the tested PHP/Laravel combinations. Broader
 consumer compatibility remains declared in `composer.json`.
 
 ## Security & Compliance
 
 - The package is licensed as MIT in `composer.json`.
+- Keep `laravel/framework` out of `composer.json`, including `require-dev`, because
+  it brings unrelated advisories. So `src/` must not use Foundation code or
+  helpers such as `base_path()` or `now()`.
 - Runtime dependency constraints and Laravel discovery are authoritative in
   `composer.json`. This library does not commit a Composer lock file.
 - `.gitignore` excludes `/vendor` and `/.idea`.
@@ -144,7 +149,7 @@ consumer compatibility remains declared in `composer.json`.
 
 - Laravel package auto-discovery is configured in `composer.json` under
   `extra.laravel.providers`.
-- The command can be extended through the `--path` and `--ts` options.
+- The command can be extended through the `--path`, `--ts` and `--check` options.
 - The generated output location defaults to `resources/js`.
 - The command depends on the host application's `Relation::morphMap()`
   configuration.
