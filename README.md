@@ -171,7 +171,7 @@ composer require --dev 'laravel/framework:^13.0'
 
 ## Security
 
-If you discover any security related issues, please email security@example.com instead of using the issue tracker.
+If you discover any security related issues, please [report them privately](https://github.com/gigerIT/laravel-morphmap-js-generator/security/advisories/new) instead of using the issue tracker.
 
 ## License
 
