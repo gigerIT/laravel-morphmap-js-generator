@@ -66,7 +66,7 @@ Development section of `README.md` and the scripts in `package.json`.
 - The package service provider is
   `gigerIT\LaravelMorphMapJsGenerator\MorphMapJsGeneratorServiceProvider`.
 - The public Artisan command signature is `morphmap:generate-js`.
-- Command options are `--path=` and `--ts`; keep their names stable unless the
+- Command options are `--path=`, `--ts` and `--check`; keep their names stable unless the
   README and release notes are updated at the same time.
 - Generated frontend files are named `morphMap.js` or `morphMap.ts`.
 - Generated constants use uppercase snake case, derived from the morph key or
@@ -92,7 +92,8 @@ Laravel discovers the service provider from `composer.json`. During console
 execution, the provider registers `GenerateMorphMapJsCommand`. The command
 reads the active morph map with `Relation::morphMap()`, fails with exit code
 `1` when the map is empty, then writes a generated frontend constants file to
-`resources/js` or the `--path` option.
+`resources/js` or the `--path` option. With `--check` it compares instead of
+writing. Output must stay byte-identical for equal morph maps.
 
 The template contains `MORPH_MAP`, `MORPH_MAP_MODELS`, `getMorphMapModel`, and
 `MorphMapValue`. Numeric morph keys keep numeric output values while their
@@ -144,7 +145,7 @@ consumer compatibility remains declared in `composer.json`.
 
 - Laravel package auto-discovery is configured in `composer.json` under
   `extra.laravel.providers`.
-- The command can be extended through the `--path` and `--ts` options.
+- The command can be extended through the `--path`, `--ts` and `--check` options.
 - The generated output location defaults to `resources/js`.
 - The command depends on the host application's `Relation::morphMap()`
   configuration.
