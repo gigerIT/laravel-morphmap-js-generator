@@ -1,5 +1,9 @@
 # Laravel Morph Map JS Generator
 
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/gigerit/laravel-morphmap-js-generator.svg?style=for-the-badge)](https://packagist.org/packages/gigerit/laravel-morphmap-js-generator)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/gigerit/laravel-morphmap-js-generator/tests.yml?branch=main&label=tests&style=for-the-badge)](https://github.com/gigerit/laravel-morphmap-js-generator/actions?query=workflow%3ATests+branch%3Amain)
+[![Total Downloads](https://img.shields.io/packagist/dt/gigerit/laravel-morphmap-js-generator.svg?style=for-the-badge)](https://packagist.org/packages/gigerit/laravel-morphmap-js-generator)
+
 Generate frontend JavaScript/TypeScript constants from your Laravel application's morph map configuration. 
 Keep your frontend morph types in sync with your Laravel models automatically.
 
