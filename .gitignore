@@ -3,3 +3,6 @@
 /node_modules
 /composer.lock
 /tests/.generated-*
+/.claude/settings.local.json
+/.claude/worktrees/
+/CLAUDE.local.md
