@@ -119,9 +119,8 @@ consumer compatibility remains declared in `composer.json`.
 - `.gitignore` excludes `/vendor` and `/.idea`.
 - Release Please uses the repository secret `RELEASE_PLEASE_TOKEN` so release PRs trigger checks automatically.
 - Dependabot opens weekly version updates; see `.github/dependabot.yml`.
-- Security reports are directed to `security@example.com` in the README.
+- Security reports go through [private vulnerability reporting](https://github.com/gigerIT/laravel-morphmap-js-generator/security/advisories/new).
 
-> TODO: The README links to `LICENSE.md`, but no `LICENSE.md` file is present.
 > TODO: No static analysis or vulnerability audit workflow is configured.
 
 ## Agent Guardrails
