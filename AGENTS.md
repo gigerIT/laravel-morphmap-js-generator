@@ -103,13 +103,17 @@ constant names come from the model basename.
 
 `npm test` runs `tests/run.mjs`: the service provider registers the real Artisan
 command, then emitted TypeScript is compiled strictly and executed. Keep tests
-on this public path rather than inspecting PHP template source. See
+on this public path rather than inspecting PHP template source. They run with
+only the `illuminate/*` packages, or with `laravel/framework` when CI adds it. See
 `.github/workflows/tests.yml` for the tested PHP/Laravel combinations. Broader
 consumer compatibility remains declared in `composer.json`.
 
 ## Security & Compliance
 
 - The package is licensed as MIT in `composer.json`.
+- Keep `laravel/framework` out of `composer.json`, including `require-dev`, because
+  it brings unrelated advisories. So `src/` must not use Foundation code or
+  helpers such as `base_path()` or `now()`.
 - Runtime dependency constraints and Laravel discovery are authoritative in
   `composer.json`. This library does not commit a Composer lock file.
 - `.gitignore` excludes `/vendor` and `/.idea`.

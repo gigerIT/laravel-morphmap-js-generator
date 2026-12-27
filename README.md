@@ -161,6 +161,14 @@ generated TypeScript under strict settings. Both paths verify lookups and the
 runtime fallback. They also cover stable output and `--check`. See the
 [test workflow](.github/workflows/tests.yml) for the tested PHP and Laravel versions.
 
+The package requires only the `illuminate/*` packages it uses, and the tests run
+without `laravel/framework`. To test against a full Laravel version, add it
+locally and do not commit the change to `composer.json`:
+
+```bash
+composer require --dev 'laravel/framework:^13.0'
+```
+
 ## Security
 
 If you discover any security related issues, please email security@example.com instead of using the issue tracker.

@@ -5,15 +5,49 @@ require __DIR__ . '/../vendor/autoload.php';
 use gigerIT\LaravelMorphMapJsGenerator\MorphMapJsGeneratorServiceProvider;
 use Illuminate\Config\Repository;
 use Illuminate\Console\Application as Artisan;
+use Illuminate\Container\Container;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Events\Dispatcher;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Carbon;
 
-$app = new Application($argv[1]);
-$app->instance('config', new Repository());
-$app->register(MorphMapJsGeneratorServiceProvider::class);
-$app->boot();
-$artisan = new Artisan($app, $app['events'], $app->version());
+if (class_exists(Application::class)) {
+    $app = new Application($argv[1]);
+    $app->instance('config', new Repository());
+    $app->register(MorphMapJsGeneratorServiceProvider::class);
+    $app->boot();
+    $version = $app->version();
+} else {
+    // Without laravel/framework, only the declared illuminate packages are available.
+    $app = new class($argv[1]) extends Container {
+        private $basePath;
+
+        public function __construct(string $basePath)
+        {
+            $this->basePath = $basePath;
+        }
+
+        public function basePath($path = '')
+        {
+            return $this->basePath . '/' . $path;
+        }
+
+        public function runningInConsole()
+        {
+            return true;
+        }
+
+        public function runningUnitTests()
+        {
+            return true;
+        }
+    };
+    $app->instance('events', new Dispatcher($app));
+    (new MorphMapJsGeneratorServiceProvider($app))->boot();
+    $version = 'illuminate components';
+}
+echo "Testing with {$version} on PHP " . PHP_VERSION . PHP_EOL;
+$artisan = new Artisan($app, $app['events'], $version);
 
 $cases = [
     'matching' => ['X' => 'App\\Models\\MatchingModel'],

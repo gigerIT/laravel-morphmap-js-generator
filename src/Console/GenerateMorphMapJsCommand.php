@@ -31,7 +31,7 @@ class GenerateMorphMapJsCommand extends Command
         $template = $this->generateTemplate($morphMap, $isTypeScript);
 
         $fileName = $isTypeScript ? 'morphMap.ts' : 'morphMap.js';
-        $fullPath = base_path($path . '/' . $fileName);
+        $fullPath = $this->laravel->basePath($path . '/' . $fileName);
 
         if ($this->option('check')) {
             if (!is_file($fullPath) || file_get_contents($fullPath) !== $template) {
