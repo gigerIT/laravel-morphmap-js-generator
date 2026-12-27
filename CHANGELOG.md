@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/gigerIT/laravel-morphmap-js-generator/compare/v1.3.0...v1.3.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* add the missing MIT license file ([55a31f2](https://github.com/gigerIT/laravel-morphmap-js-generator/commit/55a31f2056de207c09832e108e9241885baa6f82))
+
 ## [1.3.0](https://github.com/gigerIT/laravel-morphmap-js-generator/compare/v1.2.2...v1.3.0) (2026-12-27)
 
 
